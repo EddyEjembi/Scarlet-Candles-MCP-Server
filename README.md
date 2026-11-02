@@ -1,5 +1,32 @@
 # Candle Chord order tools
 
+## What this is
+Scarlet Candles sells scented candles through resellers who order over WhatsApp. This repo holds the
+tools behind a Chord agent that handles a reseller order end to end: verify the reseller, lock stock,
+quote delivery, send a Paystack payment link, and confirm payment before anything ships.
+
+## Tools
+| Tool | Purpose |
+|---|---|
+| get_reseller | Look up a reseller by WhatsApp number (any Nigerian format) |
+| list_stock | Show available candles and prices |
+| lock_stock | Reserve stock for an order for 2 hours |
+| quote_delivery | Price delivery by city (mock data in data/delivery_zones.json) |
+| create_payment_link | Create a Paystack test payment link |
+| confirm_payment | Verify payment with Paystack and mark the order PAID |
+| get_order | Check an order's status |
+
+## Chord setup
+- Skill: skills/scarlet-reseller-agent/ (SKILL.md plus references/), uploaded as a teammate in Chord.
+- Tools: deployed on Render at https://scarlet-candles-mcp-server.onrender.com/mcp, added in Teammate settings -> Tools as a
+  Streamable HTTP server with bearer auth (MCP_AUTH_TOKEN).
+- Paystack webhook (deployed): set to https://scarlet-candles-mcp-server.onrender.com/paystack/webhook in the Paystack dashboard.
+- Try it: open the teammate in the [WhatsApp simulator](https://chat.tsglabs.dev/c/xXp3zvFvpow1grqnHdxpdKRv) and start with a demo reseller number below.
+
+## How I used AI tools
+Cursor wrote most of the backend code from a written spec. Claude helped plan the design and draft the skill, knowledge file and documentation. The agent itself runs on Chord.
+
+## Code Overview
 Python backend for Scarlet Candles reseller orders. An agent calls seven tools to look up a reseller, list stock, lock stock, quote delivery, create a Paystack payment link, and confirm the payment. Google Sheets holds the data.
 
 This project uses `MCPServer`. Streamable HTTP is still served at `/mcp`.
