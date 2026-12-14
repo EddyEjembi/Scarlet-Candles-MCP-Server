@@ -18,9 +18,9 @@ quote delivery, send a Paystack payment link, and confirm payment before anythin
 
 ## Chord setup
 - Skill: skills/scarlet-reseller-agent/ (SKILL.md plus references/), uploaded as a teammate in Chord.
-- Tools: deployed on Render at https://scarlet-candles-mcp-server.onrender.com/mcp, added in Teammate settings -> Tools as a
+- Tools: deployed on Render at https://scarlet-candles-mcp-server-da8q.onrender.com/mcp, added in Teammate settings -> Tools as a
   Streamable HTTP server with bearer auth (MCP_AUTH_TOKEN).
-- Paystack webhook (deployed): set to https://scarlet-candles-mcp-server.onrender.com/paystack/webhook in the Paystack dashboard.
+- Paystack webhook (deployed): set to https://scarlet-candles-mcp-server-da8q.onrender.com/paystack/webhook in the Paystack dashboard.
 - Try it: open the teammate in the [WhatsApp simulator](https://chat.tsglabs.dev/c/xXp3zvFvpow1grqnHdxpdKRv) and start with a demo reseller number below.
 
 ## How I used AI tools
